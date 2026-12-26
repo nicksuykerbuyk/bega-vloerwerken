@@ -41,7 +41,7 @@
   --text-l: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
   --text-xl: clamp(1.625rem, 1.4rem + 0.95vw, 2.25rem);
   --text-xxl: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
-  --text-hero: clamp(2.5rem, 2.05rem + 1.9vw, 3.875rem);
+  --text-hero: min(clamp(2.5rem, 2.05rem + 1.9vw, 3.875rem), 9.4vw); /* 9.4vw: "Badkamerrenovatie" past zo op één regel op gsm */
 
   /* Spacing (vloeiend) */
   --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);

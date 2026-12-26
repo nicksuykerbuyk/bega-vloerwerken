@@ -6,7 +6,7 @@ export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
   url: 'https://bega-vloerwerken.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
+  previewUrl: 'https://bega-vloerwerken.nick-c6f.workers.dev',
   name: 'BEGA Vloer- en Tegelwerken',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description: 'BEGA is uw specialist in vloer- en tegelwerken, terrassen, trapafwerking en badkamerrenovaties in Wuustwezel en omstreken.',
@@ -62,7 +62,7 @@ export const site = {
      */
     provider: 'formspark' as 'smtp' | 'brevo' | 'formspark',
     /** Formulier-ID uit Formspark (niet geheim), alleen bij provider 'formspark' */
-    formspark: { formId: '' },
+    formspark: { formId: 'cRLLsnPdw' },
     /**
      * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
      * Bij brevo: een geverifieerde afzender in Brevo.
@@ -78,10 +78,9 @@ export const site = {
       providerName: 'MXroute',
     },
     /**
-     * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
-     * die altijd slaagt: vervangen door de echte sleutel per site.
+     * Turnstile site key (publiek), widget 'BEGA contactformulier' in Cloudflare.
      */
-    turnstileSiteKey: '1x00000000000000000000AA',
+    turnstileSiteKey: '0x4AAAAAAHCBbV1svU5LRQkw',
   },
 
   /**
