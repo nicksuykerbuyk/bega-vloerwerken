@@ -104,11 +104,11 @@ export const site = {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
     updated: '2026-12-26',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
-    retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
+    retention: 'maximaal 1 jaar. Klantgegevens en facturen bewaren we zolang dat wettelijk verplicht is',
     /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
     embeds: [] as ('youtube' | 'maps')[],
     /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool of een andere <Embed type="iframe">) */
-    extraProcessors: [] as { name: string; purpose: string; url: string }[],
+    extraProcessors: [{ name: 'GEFIBO', purpose: 'boekhouding', url: '' }] as { name: string; purpose: string; url: string }[],
   },
 };
 
