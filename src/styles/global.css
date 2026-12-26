@@ -39,7 +39,7 @@ h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-l); }
 p { text-wrap: pretty; }
 a { color: var(--color-primary); text-underline-offset: 0.15em; }
-a:hover { color: var(--color-accent); }
+a:hover { color: var(--color-hover); }
 
 /* Lopende tekst uit markdown of een CMS */
 .prose > * + * { margin-top: 1em; }
@@ -63,12 +63,12 @@ a:hover { color: var(--color-accent); }
   padding: 0.8em 1.5em;
   border: 2px solid transparent;
   border-radius: var(--radius-button);
-  font-weight: 600; line-height: 1.2; text-decoration: none;
+  font-weight: 500; line-height: 1.2; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-contrast); }
-.btn--primary:hover { background: color-mix(in srgb, var(--color-accent) 85%, black); color: var(--color-accent-contrast); }
+.btn--primary:hover { background: var(--color-hover); color: var(--color-accent-contrast); }
 .btn--outline { border-color: currentColor; color: inherit; background: transparent; }
 .btn--outline:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
 
@@ -80,3 +80,7 @@ a:hover { color: var(--color-accent); }
 }
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--color-bg); padding: 0.5rem 1rem; }
 .skip-link:focus { top: 1rem; }
+
+/* Pijltje achter knoppen, zoals op de vorige site */
+.btn--arrow::after { content: '→'; transition: transform 0.2s; }
+.btn--arrow:hover::after { transform: translateX(3px); }

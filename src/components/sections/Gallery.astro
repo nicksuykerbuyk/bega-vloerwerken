@@ -91,7 +91,7 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
 </script>
 
 <style>
-  .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(5, minmax(0, 1fr)); }
   @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .gallery a { display: block; aspect-ratio: 5 / 4; border-radius: var(--radius-m); overflow: hidden; }
   .gallery picture { display: block; height: 100%; }

@@ -1,20 +1,72 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Hero from '../components/Hero.astro';
+import DienstKaart from '../components/DienstKaart.astro';
+import { foto } from '../lib/fotos';
+
+const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const beelden = ['BEGA-Vloer-en-Tegelwerken-101.jpg', 'BEGA-Vloer-en-Tegelwerken-121.jpg', 'BEGA-Vloer-en-Tegelwerken-154.jpg', 'BEGA-Vloer-en-Tegelwerken-80.jpg'].map(foto);
 ---
 
 <BaseLayout noindex>
+  <Hero
+    large
+    title="BEGA Vloer- en tegelwerken"
+    text="Is uw vloer of tegelafwerking aan vervanging toe? BEGA voert zowel in nieuwbouw als in bestaande woningen algemene vloer- en tegelwerken uit."
+    foto="BEGA-Vloer-en-Tegelwerken-160.jpg"
+    position="50% 75%"
+  />
+
   <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+    <div class="container over">
+      <div class="stack">
+        <h2>BEGA, specialist in vloer- en tegelwerken</h2>
+        <p>U kan bij ons ook terecht om overal in uw woning nieuwe tegelvloeren te voorzien of bestaande tegels te vervangen tijdens een renovatieproject. U kan ook <a href="/diensten/trapafwerking/">uw trap afwerken met tegels</a>.</p>
+        <p><a class="btn btn--primary btn--arrow" href="/contact/">Contact</a></p>
+      </div>
+      <div class="over__fotos">
+        {beelden.map((b) => (
+          <Picture src={b.src} alt={b.alt} widths={[320, 480, 660]} sizes="(max-width: 860px) 50vw, 330px" formats={['avif', 'webp']} />
+        ))}
+      </div>
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="section section--alt">
+    <div class="container">
+      <div class="aanbod__kop">
+        <h2>Bekijk ons <span>aanbod</span></h2>
+        <div class="stack" style="--stack-space: var(--space-s)">
+          <p>We helpen je verder met alle vloer- en tegelwerken en afwerking met tegels. Ook voor een volledige badkamerrenovatie ben je bij ons aan het juiste adres.</p>
+          <p><a class="btn btn--primary btn--arrow" href="/diensten/">Bekijk al onze diensten</a></p>
+        </div>
+      </div>
+      <ul class="aanbod">
+        {diensten.map((d, i) => <li><DienstKaart dienst={d} sizes={i === 0 ? '(max-width: 760px) 100vw, 820px' : '(max-width: 760px) 100vw, 480px'} /></li>)}
+      </ul>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .over { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .over h2, .aanbod__kop h2 { font-size: var(--text-xxl); }
+  .over__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); }
+  .over__fotos :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-m); }
+  .aanbod__kop { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); align-items: start; margin-bottom: var(--space-l); }
+  .aanbod__kop h2 { max-width: 10ch; }
+  .aanbod__kop h2 span { color: var(--color-primary); }
+  .aanbod { list-style: none; padding: 0; display: grid; gap: var(--space-m); grid-template-columns: 5fr 3fr; grid-template-rows: repeat(2, minmax(21rem, auto)); }
+  .aanbod li:first-child { grid-row: span 2; }
+  @media (max-width: 860px) {
+    .over { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .aanbod__kop { grid-template-columns: 1fr; }
+    .aanbod__kop h2 { max-width: none; }
+    .aanbod { grid-template-columns: 1fr; grid-template-rows: none; }
+    .aanbod li:first-child { grid-row: auto; }
+  }
+</style>

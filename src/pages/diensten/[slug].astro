@@ -1,0 +1,82 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Gallery from '../../components/sections/Gallery.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { foto } from '../../lib/fotos';
+
+export async function getStaticPaths() {
+  return (await getCollection('diensten')).map((d) => ({ params: { slug: d.id }, props: { dienst: d.data } }));
+}
+const { dienst } = Astro.props;
+const beelden = dienst.galerij.map(foto);
+---
+
+<BaseLayout title={dienst.title} description={dienst.hero}>
+  <Hero title={dienst.title} text={dienst.hero} foto={dienst.foto} />
+
+  <section class="section">
+    <div class="container stack">
+      <h2>{dienst.kop}</h2>
+      <p class="intro">{dienst.intro}</p>
+      <p><a class="btn btn--primary btn--arrow" href="/contact/">Heb je interesse?</a></p>
+    </div>
+  </section>
+
+  <section class="section grijs">
+    <div class="container blokken">
+      {dienst.blokken.map((b) => (
+        <div class="blok">
+          <div class="stack">
+            <h2>{b.titel}</h2>
+            {b.tekst.map((t) => <p>{t}</p>)}
+            <p><a class="btn btn--primary btn--arrow" href="/contact/">Contact</a></p>
+          </div>
+          <Picture src={foto(b.foto).src} alt={foto(b.foto).alt} widths={[480, 700, 1000, 1320]} sizes="(max-width: 860px) 100vw, 640px" formats={['avif', 'webp']} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack">
+      <h2>Bekijk enkele van onze recente realisaties</h2>
+      <Gallery images={beelden} />
+    </div>
+  </section>
+
+  <section class="offerte">
+    <div class="container offerte__inner">
+      <div class="stack">
+        <h2>Vraag vandaag nog je vrijblijvende offerte aan!</h2>
+        <p>Ga je bouwen of verbouwen, of wil je gewoon je interieur opfrissen met een nieuwe vloer? Bij ons kan je vrijblijvend een offerte opvragen. Neem snel contact op!</p>
+      </div>
+      <div class="offerte__form stack" style="--stack-space: var(--space-s)">
+        <p class="eyebrow">Gratis offerte</p>
+        <h3>Kies voor een nieuw interieur!</h3>
+        <p>Je huis krijgt meteen een nieuwe look met een prachtige nieuwe vloer.</p>
+        <ContactForm subject={`Offerteaanvraag via de website: ${dienst.title}`} showPhone={false} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { max-width: 80ch; }
+  .grijs { background: var(--color-bg-grey); }
+  .blokken { display: grid; gap: var(--space-xl); }
+  .blok { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .blok:nth-child(even) > :global(picture) { order: -1; }
+  .blok :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-m); }
+  .offerte { background: var(--color-dark); color: var(--color-primary-contrast); padding-block: var(--space-xl); }
+  .offerte__inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .offerte__inner h2 { font-size: var(--text-xxl); }
+  .offerte__form { background: var(--color-bg); color: var(--color-text); padding: var(--space-l); border-radius: var(--radius-m); }
+  @media (max-width: 860px) {
+    .blok, .offerte__inner { grid-template-columns: minmax(0, 1fr); }
+    .blok:nth-child(even) > :global(picture) { order: 0; }
+    .offerte__form { padding: var(--space-m); }
+  }
+</style>

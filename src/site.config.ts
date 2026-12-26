@@ -4,37 +4,44 @@
  */
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
-  url: 'https://example.be',
+  url: 'https://bega-vloerwerken.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: '',
-  name: 'Bedrijfsnaam',
+  name: 'BEGA Vloer- en Tegelwerken',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
-  description: 'Korte omschrijving van het bedrijf (± 150 tekens).',
+  description: 'BEGA is uw specialist in vloer- en tegelwerken, terrassen, trapafwerking en badkamerrenovaties in Wuustwezel en omstreken.',
   locale: 'nl-BE',
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
   contact: {
-    email: 'info@example.be',
-    phone: '',
+    email: 'info@bega-vloerwerken.be',
+    phone: '+32 478 35 23 76',
+    /** Beide zaakvoerders, met hun eigen nummer */
+    phones: [
+      { name: 'Peter', number: '+32 478 35 23 76' },
+      { name: 'Koen', number: '+32 499 25 51 09' },
+    ],
     /** Laat leeg wat niet van toepassing is */
     address: {
-      street: '',
-      postalCode: '',
-      city: '',
+      street: 'Westdoorn 2a',
+      postalCode: '2990',
+      city: 'Wuustwezel',
       country: 'BE',
     },
-    vat: '', // BE0123.456.789
+    vat: 'BE 0597.978.076',
   },
 
   /** Hoofdmenu. Volgorde = volgorde in de header. */
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Over ons', href: '/over/' },
+    { label: 'Diensten', href: '/diensten/' },
+    { label: 'Contact', href: '/contact/' },
   ],
 
   /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
-  headerCta: { label: 'Contacteer ons', href: '/#contact' } as { label: string; href: string } | null,
+  headerCta: null as { label: string; href: string } | null,
 
   socials: {
     facebook: '',
@@ -45,7 +52,7 @@ export const site = {
   /** Contactformulier */
   form: {
     /** Waar de aanvragen naartoe gaan */
-    to: 'info@example.be',
+    to: 'info@bega-vloerwerken.be',
     /**
      * Hoe de mail verstuurd wordt:
      * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.
@@ -53,7 +60,7 @@ export const site = {
      * - 'formspark': via Formspark, voor klanten waarvan we de mail niet beheren. Geen wachtwoord of DNS nodig,
      *   alleen het formulier-ID. De ontvangers stel je in Formspark zelf in ('to' en 'from' worden niet gebruikt).
      */
-    provider: 'smtp' as 'smtp' | 'brevo' | 'formspark',
+    provider: 'formspark' as 'smtp' | 'brevo' | 'formspark',
     /** Formulier-ID uit Formspark (niet geheim), alleen bij provider 'formspark' */
     formspark: { formId: '' },
     /**
@@ -96,7 +103,7 @@ export const site = {
    */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-03',
+    updated: '2026-12-26',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
     /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */

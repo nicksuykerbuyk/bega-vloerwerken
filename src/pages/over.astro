@@ -1,0 +1,34 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { foto } from '../lib/fotos';
+const team = foto('1000094602.jpg');
+---
+
+<BaseLayout title="Over ons" description="Koen Gabriels en Peter Van den Bergh richtten BEGA op in 2015. Samen voeren zij algemene vloer- en tegelwerken uit, in nieuwbouw en bij renovaties.">
+  <Hero
+    title="Over BEGA Vloer- en Tegelwerken"
+    text="Koen Gabriels en Peter Van den Bergh hebben in 2015 samen BEGA opgericht. Al meer dan tien jaar voeren wij samen algemene vloer- en tegelwerken uit, zowel in nieuwbouwprojecten als bij renovaties."
+    foto="BEGA-Vloer-en-Tegelwerken-124.jpg"
+  />
+  <section class="section">
+    <div class="container wie">
+      <div class="stack">
+        <h2>Wie zijn wij?</h2>
+        <p>Wij gaan zelf aan de slag op uw werf als vloerder of tegelzetter. Zo heeft u steeds één vast aanspreekpunt die goed op de hoogte is van uw project. Zowel Koen als Peter hebben intussen heel wat ervaring opgebouwd. Bovendien blijven ze investeren om met de beste materialen te werken en op de hoogte te blijven van de nieuwste technieken.</p>
+        <p>Elk project begint met het luisteren naar uw wensen. Samen bekijken we de (technische) mogelijkheden voor het uitvoeren van de gevraagde <a href="/diensten/algemene-vloer-en-tegelwerken/">vloer- en tegelwerken</a>, de <a href="/diensten/trapafwerking/">afwerking van een trap</a> of de <a href="/diensten/badkamerrenovatie/">renovatie van een badkamer</a>. Daarna ontvangt u van BEGA een gedetailleerd overzicht van de geplande werkzaamheden en een duidelijke offerte. Na uw goedkeuring plannen we uw werf in en voeren we nauwgezet alle vloer- en tegelwerken uit.</p>
+        <p>BEGA werkt voornamelijk in het noorden van Antwerpen. Aarzel niet om enkele referenties op te vragen. Onze realisaties zorgen niet alleen voor tevreden klanten, maar werken vaak ook inspirerend voor wie op zoek is naar nieuwe vloeren of tegels.</p>
+        <p><a class="btn btn--primary btn--arrow" href="/contact/">Wil je samenwerken?</a></p>
+      </div>
+      <Picture src={team.src} alt={team.alt} widths={[480, 700, 1000, 1320]} sizes="(max-width: 860px) 100vw, 640px" formats={['avif', 'webp']} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wie { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .wie h2 { font-size: var(--text-xxl); }
+  .wie :global(img) { width: 100%; border-radius: var(--radius-m); }
+  @media (max-width: 860px) { .wie { grid-template-columns: 1fr; } }
+</style>

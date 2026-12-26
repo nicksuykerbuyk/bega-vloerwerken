@@ -1,0 +1,38 @@
+---
+/** Kaart met foto, titel en begin van de tekst; de hele kaart is een link. */
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { foto } from '../lib/fotos';
+
+interface Props { dienst: CollectionEntry<'diensten'>; sizes?: string }
+const { dienst, sizes = '(max-width: 760px) 100vw, 660px' } = Astro.props;
+const { title, intro, foto: naam } = dienst.data;
+const woorden = intro.split(/\s+/);
+const kort = woorden.length > 15 ? `${woorden.slice(0, 15).join(' ')}…` : intro;
+---
+
+<a class="kaart" href={`/diensten/${dienst.id}/`}>
+  <Picture src={foto(naam).src} alt="" widths={[400, 700, 1000, 1320]} sizes={sizes} formats={['avif', 'webp']} />
+  <div class="kaart__tekst">
+    <h3>{title}</h3>
+    <div class="kaart__onder">
+      <p>{kort}</p>
+      <span>Meer lezen</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .kaart { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 100%; min-height: 20rem; overflow: hidden; border-radius: var(--radius-m); border-bottom: 10px solid var(--color-primary); color: var(--color-primary-contrast); text-decoration: none; background: var(--color-text-muted); }
+  .kaart:hover { color: var(--color-primary-contrast); }
+  .kaart :global(picture) { position: absolute; inset: 0; z-index: -2; }
+  .kaart :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .kaart:hover :global(img), .kaart:focus-visible :global(img) { transform: scale(1.06); }
+  .kaart::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent 25%, rgb(0 0 0 / 0.75)); }
+  .kaart__tekst { width: 100%; padding: var(--space-l); }
+  .kaart__onder { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-m); margin-top: var(--space-s); }
+  .kaart__onder p { max-width: 34ch; font-size: var(--text-s); }
+  .kaart__onder span { flex: none; font-size: var(--text-s); font-weight: 700; }
+  @media (max-width: 480px) { .kaart__tekst { padding: var(--space-m); } .kaart__onder { flex-direction: column; align-items: flex-start; gap: var(--space-s); } }
+  @media (prefers-reduced-motion: reduce) { .kaart :global(img) { transition: none; } }
+</style>

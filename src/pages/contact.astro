@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ContactLijst from '../components/ContactLijst.astro';
+---
+
+<BaseLayout title="Contact" description="Neem contact op met BEGA Vloer- en Tegelwerken in Wuustwezel voor meer informatie of een offerte op maat.">
+  <Hero
+    title="Neem contact op"
+    text="Heb je interesse in één van onze diensten? Neem gerust contact op voor meer informatie of een offerte op maat. Als je wilt komen we eens ter plaatse kijken."
+    foto="BEGA-Vloer-en-Tegelwerken-5-BIS.jpg"
+  />
+  <section class="section">
+    <div class="container contact">
+      <div class="stack">
+        <h2>Stuur ons een bericht</h2>
+        <ContactLijst />
+      </div>
+      <ContactForm subject="Contactformulier website" showPhone={false} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .contact h2 { font-size: var(--text-xxl); }
+  @media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+</style>

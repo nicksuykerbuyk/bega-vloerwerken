@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import DienstKaart from '../../components/DienstKaart.astro';
+const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Diensten" description="Algemene vloer- en tegelwerken, badkamerrenovatie, trapafwerking en terrassen door BEGA in Wuustwezel en omstreken.">
+  <Hero
+    title="Diensten"
+    text="BEGA helpt je graag verder met algemene vloer- en tegelwerken, trapafwerking of terrassen. Ook voor een volledige badkamerrenovatie kan je bij ons terecht."
+    foto="BEGA-Vloer-en-Tegelwerken-16.jpg"
+  />
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">Onze diensten</h2>
+      <ul class="lijst">{diensten.map((d) => <li><DienstKaart dienst={d} /></li>)}</ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lijst { list-style: none; padding: 0; display: grid; gap: var(--space-m); grid-template-columns: 1fr 1fr; }
+  .lijst li { aspect-ratio: 1; }
+  @media (max-width: 760px) { .lijst { grid-template-columns: 1fr; } }
+</style>
